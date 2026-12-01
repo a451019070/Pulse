@@ -25,6 +25,27 @@ The best way to start using Pulse is with the [**Getting Started**](https://kean
 <img src="https://user-images.githubusercontent.com/1567433/184552639-cf6765df-b5af-416b-95d3-0204e32df9d6.png">
 </a>
 
+### CocoaPods
+
+Use CocoaPods 1.16 or later and Xcode 26 or later. Add these entries inside your app target in the `Podfile`:
+
+```ruby
+pulse_source = { :path => '../Pulse' } # Path to a local checkout
+
+pod 'PulseObjCHelpers', pulse_source
+pod 'PulseCore', pulse_source         # import Pulse
+pod 'PulseUI', pulse_source           # Optional: import PulseUI for the console
+pod 'PulseProxy', pulse_source        # Optional: import PulseProxy for automatic URLSession logging
+```
+
+To install from the fork after the podspec changes are pushed, replace `pulse_source` with:
+
+```ruby
+pulse_source = { :git => 'https://github.com/a451019070/Pulse.git', :branch => 'main' }
+```
+
+Run `pod install`, then open your app's `.xcworkspace`. These podspecs are not published to CocoaPods Trunk. If your app already uses Pulse through Swift Package Manager, remove that dependency before switching to CocoaPods.
+
 ## Pulse Pro
 
 [**Pulse Pro**](https://pulselogger.com) is a professional macOS app that allows you to view logs in real time. The app is designed to be flexible, expansive, and precise while using all the familiar macOS patterns. It makes it easy to navigate large log files with table and text modes, filters, an all-new network inspector, JSON filters, and more.
